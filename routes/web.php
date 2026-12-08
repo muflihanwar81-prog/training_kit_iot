@@ -7,7 +7,11 @@ Route::get('/', function () {
 })->name('beranda');
 
 Route::get('/materi', function () {
-    $materi = config('materi');
+    $materi = collect(config('materi'))
+        ->reject(fn ($item) => $item['slug'] === 'saklar-crowpi')
+        ->values()
+        ->all();
+
     return view('materi', compact('materi'));
 })->name('materi');
 

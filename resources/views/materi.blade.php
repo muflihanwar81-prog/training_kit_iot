@@ -42,10 +42,21 @@
         <div class="container">
             <div class="materi-grid">
 
+                @php
+                    $warnaMateri = [
+                        'apa-itu-iot' => 'c-blue',
+                        'kenal-scratch' => 'c-orange',
+                        'sensor' => 'c-mint',
+                        'aktuator' => 'c-red',
+                        'kenal-crowpi' => 'c-purple',
+                    ];
+                @endphp
+
                 @foreach ($materi as $item)
-                    @php $warna = ['c-blue', 'c-orange', 'c-red'][$loop->index % 3]; @endphp
-                    <a class="materi-card" href="{{ route('materi.show', $item['slug']) }}">
-                        <div class="materi-thumb {{ $warna }}">
+                    @continue($item['slug'] === 'saklar-crowpi')
+                    @php $warna = $warnaMateri[$item['slug']] ?? 'c-blue'; @endphp
+                    <a class="materi-card {{ $warna }}" href="{{ route('materi.show', $item['slug']) }}">
+                        <div class="materi-thumb">
                             <div class="circle">
                                 <svg viewBox="0 0 100 100" fill="none" stroke="#262756" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 @switch($item['slug'])
@@ -102,22 +113,17 @@
                                         <circle cx="54" cy="77" r="3" fill="#FF7B7B"/><circle cx="66" cy="77" r="3" fill="#8CB3FF"/>
                                         @break
 
-                                    {{-- Saklar CrowPi : saklar DIP --}}
-                                    @case('saklar-crowpi')
-                                        <rect x="10" y="26" width="80" height="48" rx="8" fill="#4B4E96"/>
-                                        <path d="M26 36v28M42 36v28M58 36v28M74 36v28" stroke="#6A6DB8" stroke-width="12"/>
-                                        <rect x="21" y="38" width="10" height="12" rx="2" fill="#fff"/>
-                                        <rect x="37" y="50" width="10" height="12" rx="2" fill="#fff"/>
-                                        <rect x="53" y="38" width="10" height="12" rx="2" fill="#FFBE65"/>
-                                        <rect x="69" y="50" width="10" height="12" rx="2" fill="#fff"/>
-                                        <path d="M22 86h56" stroke="#FF7B7B"/>
-                                        @break
-
                                 @endswitch
                                 </svg>
                             </div>
                         </div>
-                        <h2>{{ $item['judul'] }}</h2>
+                        <div class="materi-body">
+                            <h2>{{ $item['judul'] }}</h2>
+                            <p class="materi-desc">{{ $item['ringkas'] }}</p>
+                        </div>
+                        <span class="materi-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                        </span>
                     </a>
                 @endforeach
 
