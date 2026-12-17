@@ -7,7 +7,11 @@ Route::get('/', function () {
 })->name('beranda');
 
 Route::get('/materi', function () {
-    $materi = config('materi');
+    $materi = collect(config('materi'))
+        ->reject(fn ($item) => $item['slug'] === 'saklar-crowpi')
+        ->values()
+        ->all();
+
     return view('materi', compact('materi'));
 })->name('materi');
 
@@ -16,11 +20,14 @@ Route::get('/materi/{slug}', function (string $slug) {
     $materi = $semua->firstWhere('slug', $slug);
     abort_if(!$materi, 404);
 
-    $i = $semua->search(fn ($m) => $m['slug'] === $slug);
-    $sebelumnya = $i > 0 ? $semua[$i - 1] : null;
-    $berikutnya = $semua[$i + 1] ?? null;
+    $daftar = $semua->reject(fn ($m) => $m['slug'] === 'saklar-crowpi')->values();
+    $i = $daftar->search(fn ($m) => $m['slug'] === $slug);
+    $sebelumnya = $i !== false && $i > 0 ? $daftar[$i - 1] : null;
+    $berikutnya = $i !== false ? ($daftar[$i + 1] ?? null) : null;
+    $levelNumber = $i !== false ? $i + 1 : 1;
+    $totalLevels = $daftar->count();
 
-    return view('materi-detail', compact('materi', 'sebelumnya', 'berikutnya'));
+    return view('materi-detail', compact('materi', 'sebelumnya', 'berikutnya', 'levelNumber', 'totalLevels'));
 })->name('materi.show');
 
 Route::get('/praktik', function () {

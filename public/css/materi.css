@@ -36,6 +36,1162 @@
 }
 @media (prefers-reduced-motion:reduce){.materi-card{transition:none}}
 
+/* ================= MATERI: Peta Level Game Edukasi IoT Kids ================= */
+@media (min-width:992px) and (min-height:580px){
+  body#materi-page{
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+  }
+}
+
+#materi-page .materi-main{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(16px,2.5vh,28px) 0 clamp(14px,2.2vh,24px);
+}
+
+#materi-page .materi-main > .container{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.level-header-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:clamp(8px,1.2vh,14px);
+  flex-shrink:0;
+}
+
+.level-heading{
+  margin:0 0 2px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:900;
+  font-size:clamp(21px,2.8vh,27px);
+  color:var(--navy);
+}
+
+.level-sub{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:clamp(13px,1.7vh,15px);
+  color:#52558A;
+}
+
+.level-summary-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.realtime-progress-box{
+  min-width:196px;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:6px 14px 8px;
+  box-shadow:0 4px 12px rgba(41,40,95,.06);
+}
+
+.realtime-progress-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:13.5px;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+
+.realtime-pct{
+  color:var(--blue);
+  font-weight:900;
+}
+
+.realtime-track{
+  width:100%;
+  height:8px;
+  border-radius:999px;
+  background:#E6ECFF;
+  overflow:hidden;
+}
+
+.realtime-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#316BFF 0%,#0FBD8C 100%);
+  transition:width .4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.btn-reset-progress{
+  background:#FFF6E3;
+  color:var(--navy);
+  border:2px solid var(--orange);
+  border-radius:999px;
+  padding:7px 14px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  transition:transform .18s ease,background-color .18s ease;
+}
+
+.btn-reset-progress:hover{
+  background:var(--orange);
+  transform:translateY(-2px);
+}
+
+.level-map-card{
+  position:relative;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:stretch;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%);
+  border:2px solid var(--line);
+  border-radius:28px;
+  padding:clamp(14px,2.2vh,26px) clamp(18px,2.2vw,30px);
+  box-shadow:0 12px 32px rgba(41,40,95,.08);
+  background-image:radial-gradient(#E8EEFF 2px,transparent 2px);
+  background-size:26px 26px;
+  overflow:hidden;
+}
+
+/* Dekorasi Awan, Bintang, & IoT */
+.map-decorations{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.map-deco{
+  position:absolute;
+  opacity:.85;
+}
+
+.map-deco-cloud{
+  width:clamp(84px,10vw,126px);
+  animation:cloudDrift 7s ease-in-out infinite;
+}
+
+.cloud-1{top:6%;left:26%;animation-delay:0s}
+.cloud-2{bottom:8%;right:22%;animation-delay:2.5s}
+
+.map-deco-star{
+  width:22px;
+  height:22px;
+  animation:starTwinkle 3.2s ease-in-out infinite;
+}
+
+.deco-star-1{top:12%;right:26%;animation-delay:.4s}
+.deco-star-2{bottom:14%;left:14%;animation-delay:1.6s}
+
+.map-deco-iot{
+  width:38px;
+  height:38px;
+  opacity:.7;
+  animation:cloudDrift 6s ease-in-out infinite;
+}
+
+.deco-wifi{bottom:10%;left:48%;animation-delay:1s}
+.deco-chip{top:10%;left:69%;animation-delay:2.2s}
+.deco-bulb{top:14%;left:4%;animation-delay:.8s}
+
+/* Confetti Layer */
+.confetti-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+  overflow:hidden;
+}
+
+.confetti-piece{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  animation:confettiBurst 1.1s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.confetti-piece.is-star{
+  width:auto;
+  height:auto;
+  background:none;
+  font-size:18px;
+  line-height:1;
+}
+
+.learning-path-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:320px;
+  z-index:2;
+}
+
+.learning-path-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+  z-index:1;
+}
+
+.path-base{
+  fill:none;
+  stroke:#D5DCEB;
+  stroke-width:15;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.path-progress{
+  fill:none;
+  stroke:#6DA0FF;
+  stroke-width:15;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:d .35s ease;
+}
+
+.path-light-flow{
+  fill:none;
+  stroke:url(#lightFlowGrad);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-dasharray:22 34;
+  opacity:.85;
+  filter:drop-shadow(0 0 6px rgba(102,196,255,.75));
+  animation:lightFlow 2.2s linear infinite;
+}
+
+.level-node{
+  position:absolute;
+  transform:translateX(-50%);
+  z-index:2;
+  background:none;
+  border:0;
+  padding:4px 8px;
+  width:176px;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+
+.level-float-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(4px,.8vh,8px);
+  animation:stageFloat 3.6s ease-in-out infinite;
+}
+
+.node-pos-1 .level-float-wrap{animation-delay:0s}
+.node-pos-2 .level-float-wrap{animation-delay:.5s}
+.node-pos-3 .level-float-wrap{animation-delay:1s}
+.node-pos-4 .level-float-wrap{animation-delay:1.5s}
+.node-pos-5 .level-float-wrap{animation-delay:2s}
+
+.level-node:hover .level-float-wrap{
+  animation-play-state:paused;
+}
+
+/* Susunan zig-zag memenuhi area konten */
+.node-pos-1{left:10%;top:4%}
+.node-pos-2{left:30%;bottom:4%}
+.node-pos-3{left:50%;top:4%}
+.node-pos-4{left:70%;bottom:4%}
+.node-pos-5{left:90%;top:4%}
+
+.level-node:focus-visible{
+  outline:3px solid var(--navy);
+  outline-offset:4px;
+  border-radius:24px;
+}
+
+.level-node:hover{
+  transform:translateX(-50%) translateY(-10px) scale(1.08);
+  z-index:4;
+}
+
+.level-node:active{
+  transform:translateX(-50%) translateY(-3px) scale(1.02);
+}
+
+.level-node.is-shake .level-float-wrap{
+  animation:nodeShake .38s ease;
+}
+
+.level-node.just-completed .level-medal{
+  animation:celebratePop .7s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Indikator Bintang */
+.level-stars{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
+  height:clamp(24px,3.4vh,30px);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+
+.level-node:hover .level-stars{
+  transform:translateY(-4px) scale(1.1);
+}
+
+.level-stars .star-sm{
+  width:clamp(16px,2.3vh,20px);
+  height:clamp(16px,2.3vh,20px);
+}
+
+.level-stars .star-lg{
+  width:clamp(22px,3.2vh,28px);
+  height:clamp(22px,3.2vh,28px);
+}
+
+.level-stars svg{
+  fill:#CBD5E1;
+  stroke:#94A3B8;
+  stroke-width:1.6;
+  transition:fill .25s ease,stroke .25s ease;
+}
+
+.level-node.is-active .level-stars .star-lg{
+  fill:#FFBE65;
+  stroke:#262756;
+  filter:drop-shadow(0 2px 0 rgba(38,39,86,.2));
+}
+
+.level-node.is-active .level-stars .star-sm{
+  fill:#FFE8BA;
+  stroke:#D99A41;
+}
+
+.level-node.is-done .level-stars svg{
+  fill:#FFBE65;
+  stroke:#262756;
+  filter:drop-shadow(0 3px 0 rgba(38,39,86,.22));
+}
+
+/* Lingkaran Besar ala Blockly Games / Game Tombol */
+.level-medal{
+  position:relative;
+  width:clamp(120px,18.5vh,162px);
+  height:clamp(120px,18.5vh,162px);
+  border-radius:50%;
+  padding:clamp(10px,1.4vh,13px);
+  display:grid;
+  place-items:center;
+  overflow:visible;
+  transition:box-shadow .28s ease,transform .28s ease,background .28s ease;
+}
+
+.stage-ripple{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(49,107,255,.32);
+  transform:scale(0);
+  pointer-events:none;
+  z-index:5;
+  animation:rippleWave .5s ease-out forwards;
+}
+
+.stage-ripple.is-locked-ripple{
+  background:rgba(100,116,139,.32);
+}
+
+.medal-notch{
+  position:absolute;
+  background:#fff;
+  z-index:1;
+  border-radius:3px;
+}
+
+.notch-t{width:10px;height:14px;top:-2px;left:50%;transform:translateX(-50%)}
+.notch-b{width:10px;height:14px;bottom:-2px;left:50%;transform:translateX(-50%)}
+.notch-l{width:14px;height:10px;left:-2px;top:50%;transform:translateY(-50%)}
+.notch-r{width:14px;height:10px;right:-2px;top:50%;transform:translateY(-50%)}
+
+.level-node.is-active .level-medal{
+  background:linear-gradient(145deg,#558DFF 0%,#316BFF 100%);
+  box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(49,107,255,.35),0 0 28px rgba(49,107,255,.52),0 12px 24px rgba(41,40,95,.18);
+  animation:levelGlow 2.4s ease-in-out infinite;
+}
+
+.level-node.is-done .level-medal{
+  background:linear-gradient(145deg,#1AD19B 0%,#0FBD8C 100%);
+  box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(15,189,140,.28),0 0 22px rgba(15,189,140,.35),0 12px 24px rgba(41,40,95,.16);
+}
+
+.level-node.is-active:hover .level-medal{
+  box-shadow:0 0 0 4px #fff,0 0 0 7px #FFBD61,0 0 42px rgba(49,107,255,.68),0 16px 30px rgba(41,40,95,.22);
+}
+
+.level-node.is-done:hover .level-medal{
+  box-shadow:0 0 0 4px #fff,0 0 0 7px #FFBD61,0 0 34px rgba(15,189,140,.48),0 16px 30px rgba(41,40,95,.2);
+}
+
+.level-node.is-locked .level-medal{
+  background:linear-gradient(145deg,#CBD5E1 0%,#B4C0D0 100%);
+  box-shadow:0 0 0 4px #fff,0 8px 18px rgba(100,116,139,.18);
+}
+
+.level-node.is-locked:hover .level-medal{
+  box-shadow:0 0 0 4px #fff,0 0 0 6px #CBD5E1,0 12px 22px rgba(100,116,139,.25);
+}
+
+.level-medal-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:8px;
+  box-shadow:inset 0 4px 10px rgba(41,40,95,.09);
+}
+
+.level-node.is-locked .level-medal-inner{
+  background:#F8FAFC;
+}
+
+.level-illu{
+  width:clamp(58px,9vh,82px);
+  height:clamp(58px,9vh,82px);
+  display:grid;
+  place-items:center;
+}
+
+.level-illu svg{
+  width:clamp(58px,9vh,82px);
+  height:clamp(58px,9vh,82px);
+  overflow:visible;
+}
+
+.level-node.is-locked .level-illu svg{
+  filter:grayscale(1) opacity(.52);
+}
+
+.level-chip{
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:11.5px;
+  letter-spacing:.3px;
+  padding:2px 9px;
+  border-radius:999px;
+}
+
+.level-node.is-locked .level-chip{
+  background:#64748B;
+}
+
+.level-corner-badge{
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  z-index:3;
+  width:clamp(34px,4.8vh,40px);
+  height:clamp(34px,4.8vh,40px);
+  border-radius:50%;
+  border:3px solid #fff;
+  display:grid;
+  place-items:center;
+  box-shadow:0 4px 10px rgba(38,39,86,.2);
+}
+
+.level-corner-badge svg{
+  width:18px;
+  height:18px;
+}
+
+.lock-badge{
+  background:#64748B;
+  color:#fff;
+}
+
+.done-badge{
+  background:#FFBE65;
+  color:var(--navy);
+}
+
+/* Nama & Status Level di bawah lingkaran */
+.level-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.level-title{
+  font-family:'Fredoka',sans-serif;
+  font-weight:900;
+  font-size:clamp(16px,2.2vh,19px);
+  line-height:1.15;
+  color:var(--navy);
+}
+
+.level-node.is-locked .level-title{
+  color:#64748B;
+}
+
+.level-status{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 11px;
+  border-radius:999px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:12px;
+  line-height:1.1;
+}
+
+.status-active{
+  background:#EBF2FF;
+  color:#1D4FD8;
+  border:2px solid #8FB1FF;
+}
+
+.status-locked{
+  background:#E2E8F0;
+  color:#475569;
+  border:2px solid #CBD5E1;
+}
+
+.status-done{
+  background:#DCFCE7;
+  color:#0A7E5A;
+  border:2px solid #6EE7B7;
+}
+
+@keyframes levelGlow{
+  0%,100%{box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(49,107,255,.32),0 0 24px rgba(49,107,255,.42),0 12px 24px rgba(41,40,95,.18)}
+  50%{box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(49,107,255,.45),0 0 38px rgba(49,107,255,.68),0 12px 24px rgba(41,40,95,.18)}
+}
+
+@media (max-width:1199px) and (min-width:992px){
+  .learning-path-stage{
+    height:390px;
+  }
+  .level-node{
+    width:154px;
+  }
+  .level-medal{
+    width:128px;
+    height:128px;
+    padding:10px;
+  }
+  .level-illu,
+  .level-illu svg{
+    width:60px;
+    height:60px;
+  }
+  .level-title{
+    font-size:17.5px;
+  }
+}
+
+/* ================= DETAIL MATERI (Scratch + micro:bit Kid-Friendly) ================= */
+#materi-detail-page .detail-main{
+  background:var(--bg);
+  padding:28px 0 64px;
+}
+
+.detail-wrap{
+  max-width:880px;
+  display:grid;
+  gap:22px;
+}
+
+.detail-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn-back-map{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--navy);
+  border:2px solid var(--line);
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:15px;
+  text-decoration:none;
+  box-shadow:0 4px 12px rgba(41,40,95,.05);
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
+}
+
+.btn-back-map:hover{
+  transform:translateY(-2px);
+  border-color:var(--blue-soft);
+  background:#F8FAFF;
+  color:var(--navy);
+}
+
+.detail-level-info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.detail-level-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 14px;
+  border-radius:999px;
+  background:var(--blue);
+  color:#fff;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:13.5px;
+}
+
+.detail-flow{
+  display:grid;
+  gap:24px;
+}
+
+/* Hero Card */
+.detail-hero-card{
+  background:linear-gradient(135deg,#FFFFFF 0%,#EEF3FF 100%);
+  border:2px solid var(--line);
+  border-radius:28px;
+  padding:28px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  box-shadow:0 10px 26px rgba(41,40,95,.07);
+}
+
+.detail-hero-text{
+  flex:1;
+  min-width:0;
+}
+
+.detail-hero-tag{
+  display:inline-block;
+  background:var(--orange);
+  color:var(--navy);
+  border:2px solid var(--navy);
+  border-radius:999px;
+  padding:4px 14px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:13.5px;
+  margin-bottom:12px;
+}
+
+.detail-hero-card h1{
+  margin:0 0 10px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:900;
+  font-size:44px;
+  line-height:1.1;
+  color:var(--navy);
+}
+
+.detail-hero-lead{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  font-size:18px;
+  line-height:1.5;
+  color:#4B4E96;
+}
+
+.detail-hero-illu{
+  flex-shrink:0;
+}
+
+.detail-hero-circle{
+  width:176px;
+  height:176px;
+  border-radius:50%;
+  background:#fff;
+  border:4px solid var(--blue-soft);
+  box-shadow:0 10px 24px rgba(49,107,255,.15);
+  display:grid;
+  place-items:center;
+}
+
+.detail-hero-circle svg{
+  width:128px;
+  height:128px;
+  overflow:visible;
+}
+
+/* Section Cards */
+.detail-card{
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:26px;
+  padding:26px 28px;
+  box-shadow:0 6px 18px rgba(41,40,95,.05);
+}
+
+.detail-section-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 14px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:900;
+  font-size:24px;
+  line-height:1.2;
+  color:var(--navy);
+}
+
+#materi-detail-page .materi-teks{
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:17px;
+  line-height:1.65;
+  color:var(--navy);
+  margin:0 0 12px;
+}
+
+#materi-detail-page .materi-teks:last-child{
+  margin-bottom:0;
+}
+
+.detail-points-grid{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+
+#materi-detail-page .materi-daftar li{
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:16px;
+  padding:12px 16px;
+  border-radius:16px;
+}
+
+/* Contoh di Sekitar Kita */
+.detail-examples-head{
+  margin-bottom:18px;
+}
+
+.detail-examples-sub{
+  margin:0;
+  padding-left:44px;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:15.5px;
+  color:#52558A;
+}
+
+.step-star{
+  background:var(--orange);
+}
+
+.examples-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.example-item{
+  background:#F7F9FF;
+  border:2px solid var(--line);
+  border-radius:20px;
+  padding:18px 16px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.example-item:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 20px rgba(41,40,95,.08);
+}
+
+.example-thumb{
+  width:94px;
+  height:94px;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+}
+
+.example-thumb.ex-blue{background:#D8E5FF}
+.example-thumb.ex-orange{background:#FFE2B3}
+.example-thumb.ex-mint{background:#D1FAE5}
+
+.example-thumb svg{
+  width:72px;
+  height:72px;
+  overflow:visible;
+}
+
+.example-item h3{
+  margin:0;
+  font-family:'Fredoka',sans-serif;
+  font-weight:900;
+  font-size:19px;
+  color:var(--navy);
+}
+
+.example-item p{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:14.5px;
+  line-height:1.45;
+  color:#52558A;
+}
+
+/* Kotak Tahukah Kamu */
+.detail-card.materi-fakta{
+  background:#FFF6E3;
+  border-color:var(--orange);
+}
+
+.fakta-row{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.fakta-icon{
+  flex-shrink:0;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  background:#fff;
+  border:2px solid var(--orange);
+  display:grid;
+  place-items:center;
+  font-size:26px;
+}
+
+/* Navigasi Bawah */
+.detail-bottom-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:4px;
+}
+
+.nav-left,
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn-selesai-belajar{
+  padding:11px 22px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--navy);
+  border:3px solid var(--navy);
+  box-shadow:0 4px 0 var(--navy);
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+
+.btn-selesai-belajar:hover{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 var(--navy);
+}
+
+.btn-selesai-belajar.is-done{
+  background:#6EE7B7;
+}
+
+.btn-selesai-final{
+  background:#6EE7B7;
+  color:var(--navy);
+}
+
+.btn-selesai-final:hover{
+  background:#5CE0AC;
+  color:var(--navy);
+}
+
+.level-lock-guard{
+  background:#FFF6E3;
+  border-color:var(--orange);
+}
+
+.level-guard-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+@media (max-width:767px){
+  .detail-hero-card{
+    flex-direction:column-reverse;
+    text-align:center;
+    padding:24px 20px;
+  }
+  .detail-hero-card h1{
+    font-size:34px;
+  }
+  .detail-hero-lead{
+    font-size:16.5px;
+  }
+  .detail-hero-circle{
+    width:146px;
+    height:146px;
+  }
+  .detail-hero-circle svg{
+    width:106px;
+    height:106px;
+  }
+  .detail-card{
+    padding:20px 18px;
+    border-radius:22px;
+  }
+  .detail-section-title{
+    font-size:21px;
+  }
+  .detail-examples-sub{
+    padding-left:0;
+  }
+  .examples-grid{
+    grid-template-columns:1fr;
+  }
+  .detail-bottom-nav{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-left,
+  .nav-right{
+    width:100%;
+    justify-content:space-between;
+  }
+}
+
+@media (max-width:480px){
+  .nav-left,
+  .nav-right{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-left .btn-nav,
+  .nav-right .btn-nav,
+  .nav-right .btn-selesai-belajar{
+    text-align:center;
+    width:100%;
+  }
+}
+
+@media (max-width:991px){
+  #materi-page .materi-main{
+    padding:24px 0 40px;
+  }
+  .level-map-card{
+    flex:none;
+    display:block;
+    padding:28px 20px;
+  }
+  .learning-path-stage{
+    height:auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    padding:8px 0;
+  }
+  .level-node,
+  .node-pos-1,.node-pos-2,.node-pos-3,.node-pos-4,.node-pos-5{
+    position:relative;
+    left:auto;
+    top:auto;
+    bottom:auto;
+    transform:none;
+    width:168px;
+  }
+  .node-pos-1,.node-pos-3,.node-pos-5{
+    align-self:flex-start;
+    margin-left:14%;
+  }
+  .node-pos-2,.node-pos-4{
+    align-self:flex-end;
+    margin-right:14%;
+  }
+  .level-node:hover{
+    transform:translateY(-6px) scale(1.04);
+  }
+  .level-node:active{
+    transform:translateY(-2px) scale(1.01);
+  }
+  .path-base,
+  .path-progress{
+    stroke-width:12;
+  }
+}
+
+@media (max-width:767px){
+  .level-heading{
+    font-size:26px;
+  }
+  .level-map-card{
+    padding:28px 16px;
+    border-radius:26px;
+  }
+  .node-pos-1,.node-pos-3,.node-pos-5{
+    margin-left:6%;
+  }
+  .node-pos-2,.node-pos-4{
+    margin-right:6%;
+  }
+  .level-medal{
+    width:132px;
+    height:132px;
+    padding:10px;
+  }
+  .level-illu,
+  .level-illu svg{
+    width:62px;
+    height:62px;
+  }
+  .level-title{
+    font-size:18px;
+  }
+  .materi-detail-illu{
+    display:none;
+  }
+}
+
+@media (max-width:480px){
+  .learning-path-stage{
+    gap:16px;
+  }
+  .level-node{
+    width:146px;
+  }
+  .node-pos-1,.node-pos-3,.node-pos-5{
+    margin-left:2%;
+  }
+  .node-pos-2,.node-pos-4{
+    margin-right:2%;
+  }
+  .level-medal{
+    width:118px;
+    height:118px;
+    padding:9px;
+  }
+  .level-illu,
+  .level-illu svg{
+    width:54px;
+    height:54px;
+  }
+  .level-title{
+    font-size:16.5px;
+  }
+  .path-base,
+  .path-progress{
+    stroke-width:10;
+  }
+}
+
+@keyframes stageFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+
+@keyframes lightFlow{
+  from{stroke-dashoffset:56}
+  to{stroke-dashoffset:0}
+}
+
+@keyframes rippleWave{
+  0%{transform:scale(0);opacity:.7}
+  100%{transform:scale(2.2);opacity:0}
+}
+
+@keyframes nodeShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-4px)}
+}
+
+@keyframes celebratePop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.16)}
+  70%{transform:scale(.95)}
+  100%{transform:scale(1)}
+}
+
+@keyframes cloudDrift{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+@keyframes starTwinkle{
+  0%,100%{transform:scale(1) rotate(0deg);opacity:.7}
+  50%{transform:scale(1.22) rotate(12deg);opacity:1}
+}
+
+@keyframes confettiBurst{
+  0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
+  100%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.7);opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .level-node,
+  .level-float-wrap,
+  .level-stars,
+  .level-medal,
+  .path-progress,
+  .path-light-flow,
+  .map-deco,
+  .stage-ripple,
+  .confetti-piece{
+    animation:none;
+    transition:none;
+  }
+}
+
 /* ================= PRAKTIK (daftar kartu) ================= */
 .praktik-card .materi-thumb {
     position: relative;
