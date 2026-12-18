@@ -3,7 +3,7 @@
     <div class="container d-flex align-items-center justify-content-between py-2">
 
         <!-- Left: Logo IoT Kids -->
-        <a href="beranda" class="d-flex align-items-center gap-2 text-decoration-none" title="IoT Kids">
+        <a href="{{ route('beranda') }}" class="d-flex align-items-center gap-2 text-decoration-none" title="IoT Kids">
             <!-- Mascot Robot Icon -->
             <svg width="40" height="36" viewBox="0 0 90 82" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path class="animate-arc-outer" d="M 22 10 A 26 26 0 0 1 68 10" stroke="#FFBD61" stroke-width="7"
@@ -35,9 +35,9 @@
             <a href="{{ route('beranda') }}"
                 class="{{ request()->routeIs('beranda') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none">Beranda</a>
             <a href="{{ route('materi') }}"
-                class="{{ request()->routeIs('materi') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none">Materi</a>
+                class="{{ request()->routeIs('materi*') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none">Materi</a>
             <a href="{{ route('praktik') }}"
-                class="{{ request()->routeIs('praktik') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none">Praktik</a>
+                class="{{ request()->routeIs('praktik*') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none">Praktik</a>
         </nav>
 
         <!-- Mobile Toggle Button -->
@@ -52,10 +52,12 @@
     <!-- Mobile Navigation Collapse -->
     <div class="collapse d-md-none border-top bg-white px-4 pb-3" id="mobileNav">
         <div class="d-flex flex-column gap-2 pt-3">
-            <a href="beranda" class="nav-pill-active text-decoration-none d-inline-block"
+            <a href="{{ route('beranda') }}" class="{{ request()->routeIs('beranda') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none d-inline-block"
                 style="width:max-content;">Beranda</a>
-            <a href="" class="nav-link-iot text-decoration-none">Materi</a>
-            <a href="" class="nav-link-iot text-decoration-none">Praktik</a>
+            <a href="{{ route('materi') }}" class="{{ request()->routeIs('materi*') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none d-inline-block"
+                style="width:max-content;">Materi</a>
+            <a href="{{ route('praktik') }}" class="{{ request()->routeIs('praktik*') ? 'nav-pill-active' : 'nav-link-iot' }} text-decoration-none d-inline-block"
+                style="width:max-content;">Praktik</a>
         </div>
     </div>
 </header>
