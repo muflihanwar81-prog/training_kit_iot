@@ -1,754 +1,1123 @@
 /**
- * IoT Kids - Halaman Praktik Stylesheet
- * File: public/css/praktik.css
+ * IoT Kids - Halaman Praktik & Detail Misi
+ * Selaras dengan palet warna & tipografi Beranda (style.css)
  */
 
 :root {
-    --pr-bg: #F3F6FF;
     --pr-navy: #29285F;
-    --pr-hero-blue: #3167F5;
-    --pr-blue: #8DB0FF;
-    --pr-orange: #FFC15F;
-    --pr-coral: #FF777C;
-    --pr-border: #D4DEFF;
-    --ff-playful: 'Fredoka', ui-rounded, 'Comic Sans MS', sans-serif;
-    --ff-body: 'Fredoka', 'Nunito', sans-serif;
+    --pr-blue: #2F6BFF;
+    --pr-sky: #8DB4FF;
+    --pr-sun: #FFBD61;
+    --pr-coral: #FF777D;
+    --pr-mint: #63E3B5;
+    --pr-mint-deep: #1FB88A;
+    --pr-gold: #FFC21A;
+    --pr-bg: #F4F7FF;
+    --pr-card: #FFFFFF;
+    --pr-ink: #29285F;
+    --pr-mut: #52558A;
+    --pr-line: #D5E0F8;
+    --pr-soft: #E6ECFF;
+    --pr-s1: #9DC1FF;
+    --pr-s2: #E6ECFF;
+    --pr-h1: #B4F0DC;
+    --pr-h2: #6EE7B7;
 }
 
-body.praktik-page {
+body#praktik-page,
+body#praktik-detail-page {
     background-color: var(--pr-bg);
-    color: var(--pr-navy);
-    font-family: var(--ff-body);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-}
-
-/* ================= 1. NAVBAR (FROZEN TOP) ================= */
-.navbar-praktik {
-    background-color: #FFFFFF;
-    border-bottom: 1.5px solid #E2E8F5;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    z-index: 1040;
-    box-shadow: 0 2px 10px rgba(41, 40, 95, 0.06);
-}
-
-.navbar-praktik .navbar-inner {
-    width: 100%;
-    height: 48px;
-    min-height: 48px;
-    padding-left: 8%;
-    padding-right: 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.navbar-praktik .nav-link-item {
-    font-family: var(--ff-playful);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--pr-navy);
-    text-decoration: none;
-    padding: 4px 8px;
-    transition: color 0.15s ease;
-}
-
-.navbar-praktik .nav-link-item:hover {
-    color: var(--pr-hero-blue);
-}
-
-.navbar-praktik .nav-pill-active {
-    background-color: var(--pr-orange);
-    color: var(--pr-navy) !important;
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 15px;
-    padding: 4px 18px;
-    border-radius: 999px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.navbar-praktik .nav-pill-active:hover {
-    background-color: #f7b247;
-    transform: translateY(-1px);
-}
-
-/* ================= 2. HERO SECTION ================= */
-.praktik-hero {
-    background-color: var(--pr-hero-blue);
-    height: 143px;
-    min-height: 143px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    user-select: none;
-    margin-top: 48px; /* Kompensasi navbar fixed */
-}
-
-.praktik-hero-container {
-    width: 100%;
-    padding-left: 8%;
-    padding-right: 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.praktik-hero-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.praktik-hero-title {
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 46px;
-    line-height: 1.05;
-    color: #FFFFFF;
-    margin: 0 0 8px 0;
-    letter-spacing: -0.5px;
-}
-
-.praktik-hero-badge {
-    display: inline-block;
-    background-color: #FFFFFF;
-    color: var(--pr-navy);
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 13.5px;
-    padding: 4px 16px;
-    border-radius: 999px;
-    line-height: 1.2;
-}
-
-.praktik-hero-mascot {
-    width: 75px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.praktik-hero-mascot svg {
-    width: 75px;
-    height: 80px;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
-}
-
-/* ================= 3. AREA DAFTAR MISI ================= */
-.praktik-main {
-    flex: 1 0 auto;
-    width: 100%;
-    padding-bottom: 60px;
-}
-
-.praktik-container {
-    width: 90%;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 36px;
-}
-
-.praktik-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 26px;
-}
-
-/* Mission Card */
-.praktik-card {
-    background-color: #FFFFFF;
-    border: 2px solid var(--pr-border);
-    border-radius: 24px;
-    padding: 16px;
-    text-decoration: none;
-    color: var(--pr-navy);
-    display: flex;
-    flex-direction: column;
-    min-height: 270px;
-    box-sizing: border-box;
-    cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-                border-color 0.22s ease,
-                box-shadow 0.22s ease;
-    user-select: none;
-    position: relative;
-    box-shadow: 0 6px 18px rgba(41, 40, 95, 0.05);
-}
-
-.praktik-card:hover {
-    transform: translateY(-6px);
-    border-color: #8DB0FF;
-    box-shadow: 0 16px 32px rgba(41, 40, 95, 0.12);
-    color: var(--pr-navy);
-}
-
-/* Thumbnail */
-.praktik-card-thumb {
-    width: 100%;
-    height: 165px;
-    border-radius: 18px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-/* Color repetitions */
-.thumb-blue   { background-color: var(--pr-blue); }
-.thumb-orange { background-color: var(--pr-orange); }
-.thumb-coral  { background-color: var(--pr-coral); }
-
-/* Mission Badge on Thumbnail */
-.praktik-badge-misi {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background-color: #FFFFFF;
-    color: var(--pr-navy);
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 13px;
-    line-height: 1;
-    padding: 6px 14px;
-    border-radius: 999px;
-    box-shadow: 0 2px 8px rgba(41, 40, 95, 0.1);
-    z-index: 2;
-}
-
-/* Play Button: white circle with navy outline triangle */
-.praktik-play-btn {
-    width: 56px;
-    height: 56px;
-    background-color: #FFFFFF;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(41, 40, 95, 0.16);
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-    z-index: 2;
-}
-
-.praktik-card:hover .praktik-play-btn {
-    transform: scale(1.14);
-    box-shadow: 0 6px 20px rgba(41, 40, 95, 0.22);
-}
-
-.praktik-play-btn svg {
-    margin-left: 3px;
-}
-
-/* Mission Title */
-.praktik-card-title {
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 21px;
-    line-height: 1.25;
-    color: var(--pr-navy);
-    margin-top: 14px;
-    margin-bottom: 6px;
-    padding-left: 2px;
-}
-
-/* Mission Short Desc */
-.praktik-card-desc {
-    font-family: var(--ff-body);
-    font-size: 13.5px;
-    line-height: 1.45;
-    color: #5C6784;
-    margin: 0 0 12px 0;
-    padding-left: 2px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* Card Action Footer */
-.praktik-card-footer {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1.5px dashed #E2E8F5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.praktik-btn-buka {
-    font-family: var(--ff-playful);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--pr-hero-blue);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: color 0.15s ease;
-}
-
-.praktik-card:hover .praktik-btn-buka {
-    color: #1e4ec9;
-}
-
-.praktik-card-arrow {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: #F0F4FF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--pr-hero-blue);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.praktik-card:hover .praktik-card-arrow {
-    background-color: var(--pr-hero-blue);
-    color: #FFFFFF;
-    transform: translateX(3px);
-}
-
-/* ================= 3.1. SENSOR SEARCH ================= */
-.praktik-search-card {
-    background-color: #FFFFFF;
-    border: 2px solid var(--pr-border);
-    border-radius: 20px;
-    padding: 16px 20px;
-    margin-bottom: 28px;
-    box-shadow: 0 6px 20px rgba(41, 40, 95, 0.05);
-}
-
-.praktik-search-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-.praktik-search-input {
-    width: 100%;
-    height: 52px;
-    padding: 10px 48px 10px 48px;
-    font-size: 15.5px;
-    font-family: var(--ff-body);
-    font-weight: 600;
-    color: var(--pr-navy);
-    background-color: #F8FAFD;
-    border: 2px solid #E2E8F5;
-    border-radius: 16px;
-    outline: none;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-sizing: border-box;
-}
-
-.praktik-search-input:hover {
-    border-color: #C8D7FA;
-    background-color: #FFFFFF;
-}
-
-.praktik-search-input:focus {
-    border-color: var(--pr-hero-blue);
-    background-color: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(49, 103, 245, 0.15);
-}
-
-.praktik-search-input::placeholder {
-    color: #8C99B2;
-    font-weight: 500;
-}
-
-.praktik-search-icon-left {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #6C7A9C;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.praktik-search-clear-btn {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 26px;
-    height: 26px;
-    background-color: #E2E8F5;
-    color: var(--pr-navy);
-    border: none;
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 1;
-    transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.praktik-search-clear-btn:hover {
-    background-color: #CBD5E1;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.praktik-search-clear-btn.is-active {
-    display: flex;
-}
-
-/* Status text bar */
-.praktik-search-status-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed #E2E8F5;
-    font-size: 13.5px;
-    color: #63718E;
-    font-family: var(--ff-playful);
-}
-
-.praktik-search-status-text strong {
-    color: var(--pr-navy);
-}
-
-.praktik-reset-link {
-    color: var(--pr-hero-blue);
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: opacity 0.15s ease;
-}
-
-.praktik-reset-link:hover {
-    text-decoration: underline;
-    opacity: 0.85;
-}
-
-/* Sensor pill on each card */
-.praktik-card-sensor-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: #F0F5FF;
-    border: 1px solid #D6E4FF;
-    color: #244EB8;
-    font-family: var(--ff-playful);
-    font-weight: 700;
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    width: fit-content;
-    margin-top: 12px;
-    margin-bottom: 2px;
-    letter-spacing: 0.2px;
-}
-
-.praktik-card-sensor-pill .sensor-icon {
-    font-size: 13px;
-    line-height: 1;
-}
-
-/* Empty State */
-.praktik-empty-state {
-    background-color: #FFFFFF;
-    border: 2px dashed #CCD7EC;
-    border-radius: 24px;
-    padding: 45px 24px;
-    text-align: center;
-    margin: 20px 0;
-    grid-column: 1 / -1;
-}
-
-.praktik-empty-icon {
-    font-size: 46px;
-    line-height: 1;
-    margin-bottom: 12px;
-}
-
-.praktik-empty-title {
-    font-family: var(--ff-playful);
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--pr-navy);
-    margin-bottom: 8px;
-}
-
-.praktik-empty-desc {
-    color: #63718E;
-    font-size: 14.5px;
-    max-width: 460px;
-    margin: 0 auto 20px auto;
-    line-height: 1.5;
-}
-
-.praktik-empty-btn {
-    background-color: var(--pr-orange);
-    color: var(--pr-navy);
-    border: none;
-    padding: 10px 24px;
-    border-radius: 999px;
-    font-family: var(--ff-playful);
-    font-weight: 800;
-    font-size: 14.5px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 193, 95, 0.4);
-    transition: transform 0.18s ease, background-color 0.18s ease;
-}
-
-.praktik-empty-btn:hover {
-    background-color: #f7b247;
-    transform: translateY(-2px);
-}
-
-/* Smooth card transitions */
-.praktik-card.praktik-card-hidden {
-    display: none !important;
-}
-
-/* ================= 4. FOOTER (FROZEN BOTTOM) ================= */
-.praktik-footer {
-    background-color: var(--pr-navy);
-    height: 45px;
-    min-height: 45px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1040;
-    box-shadow: 0 -2px 12px rgba(41, 40, 95, 0.15);
-    user-select: none;
-}
-
-.praktik-footer-inner {
-    width: 100%;
-    padding-left: 8%;
-    padding-right: 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.praktik-footer-copy {
-    color: #FFFFFF;
-    font-family: var(--ff-playful);
-    font-weight: 500;
-    font-size: 13px;
-    margin: 0;
-    letter-spacing: 0.1px;
-}
-
-/* Toast di atas footer yang freeze */
-.praktik-page .toast-iot {
-    bottom: 58px !important;
-}
-
-/* ================= 5. RESPONSIVE BREAKPOINTS ================= */
-@media (min-width: 681px) and (max-width: 1024px) {
-    .praktik-container {
-        width: 92%;
-        margin-top: 28px;
-    }
-    .praktik-hero {
-        height: 130px;
-        min-height: 130px;
-    }
-    .praktik-hero-title {
-        font-size: 38px;
-    }
-    .praktik-hero-mascot {
-        width: 68px;
-        height: 72px;
-    }
-    .praktik-hero-mascot svg {
-        width: 68px;
-        height: 72px;
-    }
-    .praktik-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
+    color: var(--pr-ink);
+    padding-top: 56px;
+    padding-bottom: 58px;
 }
 
 @media (max-width: 680px) {
-    .navbar-praktik .navbar-inner {
-        padding-left: 5%;
-        padding-right: 5%;
-        height: 48px;
+    body#praktik-page,
+    body#praktik-detail-page {
+        padding-bottom: 54px;
     }
-    .praktik-hero {
-        height: auto;
-        min-height: 110px;
-        padding: 18px 0;
-        margin-top: 48px;
-    }
-    .praktik-hero-title {
-        font-size: 32px;
-        margin-bottom: 6px;
-    }
-    .praktik-hero-badge {
-        font-size: 12.5px;
-        padding: 3px 14px;
-    }
-    .praktik-hero-mascot {
-        width: 55px;
-        height: 58px;
-    }
-    .praktik-hero-mascot svg {
-        width: 55px;
-        height: 58px;
-    }
-    .praktik-container {
-        width: 92%;
-        margin-top: 20px;
-    }
-    .praktik-search-card {
-        padding: 13px 13px;
-        margin-bottom: 18px;
-        border-radius: 16px;
-    }
-    .praktik-search-input {
-        height: 44px;
-        font-size: 13.5px;
-        padding-left: 40px;
-        padding-right: 40px;
-        border-radius: 12px;
-    }
-    .praktik-search-icon-left {
-        left: 12px;
-    }
-    .praktik-search-status-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-    }
-    .praktik-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-    .praktik-card {
-        max-width: 440px;
-        margin-left: auto;
-        margin-right: auto;
-        width: 100%;
-        min-height: auto;
-        padding: 14px;
-        border-radius: 20px;
-    }
-    .praktik-card-thumb {
-        height: 150px;
-        border-radius: 14px;
-    }
-    .praktik-card-title {
-        font-size: 19px;
-        margin-top: 10px;
-    }
-    .praktik-card-desc {
-        font-size: 13px;
-    }
-    .praktik-main {
-        padding-bottom: 72px;
-    }
-    .praktik-footer {
-        height: 42px;
-        min-height: 42px;
-        padding: 0;
-    }
-    .praktik-footer-inner {
-        padding-left: 5%;
-        padding-right: 5%;
-        flex-direction: row;
-        justify-content: space-between;
+}
+
+.pr-app {
+    flex: 1 0 auto;
+    font: 700 16px/1.5 "Nunito", system-ui, sans-serif;
+    color: var(--pr-ink);
+    background: var(--pr-bg);
+}
+
+.pr-app *,
+.pr-app *::before,
+.pr-app *::after {
+    box-sizing: border-box;
+}
+
+.pr-app h1,
+.pr-app h2,
+.pr-app h3,
+.pr-app .f {
+    font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+}
+
+.pr-app a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pr-app button {
+    font-family: inherit;
+}
+
+/* ===== DUNIA (DAFTAR MISI) ===== */
+.pr-world {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--pr-s1), var(--pr-s2) 55%, var(--pr-h1));
+    padding-bottom: 230px;
+    min-height: calc(100vh - 114px);
+}
+
+.cl {
+    position: absolute;
+    width: 110px;
+    height: 34px;
+    background: #fff;
+    border-radius: 99px;
+    opacity: .92;
+    animation: pr-dr 40s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cl::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: -18px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.cl::after {
+    content: "";
+    position: absolute;
+    left: 52px;
+    top: -26px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+@keyframes pr-dr {
+    from { transform: translateX(-160px); }
+    to { transform: translateX(calc(100vw + 160px)); }
+}
+
+.hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 260px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(8px, 3vw, 40px);
+    padding: 26px 16px 0;
+}
+
+.char {
+    flex: none;
+    width: clamp(86px, 15vw, 170px);
+}
+
+.char svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: pr-bob 3s ease-in-out infinite;
+}
+
+.char.r svg {
+    animation-delay: -1.5s;
+}
+
+@keyframes pr-bob {
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.signw {
+    text-align: center;
+    position: relative;
+    padding-bottom: 44px;
+}
+
+.sign {
+    display: inline-block;
+    position: relative;
+    background: var(--pr-blue);
+    border: 5px solid var(--pr-navy);
+    border-radius: 30px;
+    padding: 2px clamp(18px, 4vw, 46px) 8px;
+    box-shadow: 0 8px 0 var(--pr-navy);
+    transform: rotate(-1.5deg);
+}
+
+.sign::before,
+.sign::after {
+    content: "";
+    position: absolute;
+    bottom: -58px;
+    width: 16px;
+    height: 52px;
+    background: var(--pr-navy);
+    border-radius: 0 0 6px 6px;
+    z-index: -1;
+}
+
+.sign::before { left: 16%; }
+.sign::after { right: 16%; }
+
+.sign h1 {
+    margin: 0;
+    font-size: clamp(36px, 6.5vw, 72px);
+    line-height: 1.08;
+    font-weight: 800;
+    color: #fff;
+    -webkit-text-stroke: 9px var(--pr-navy);
+    paint-order: stroke fill;
+    letter-spacing: .5px;
+}
+
+.sign i {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    translate: -50%;
+    font-style: normal;
+    font-size: 30px;
+    filter: drop-shadow(0 2px 0 var(--pr-navy));
+}
+
+.sub {
+    display: inline-block;
+    margin-top: 14px;
+    background: #fff;
+    color: var(--pr-navy);
+    border: 3px solid var(--pr-navy);
+    border-radius: 99px;
+    padding: 3px 20px;
+    font: 700 16px "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 4px 0 var(--pr-navy);
+}
+
+.legend {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 16px 0;
+}
+
+.legend span {
+    background: rgba(255, 255, 255, .88);
+    color: var(--pr-navy);
+    border-radius: 99px;
+    padding: 2px 14px;
+    font: 700 14px "Fredoka", "Nunito", sans-serif;
+}
+
+.legend b {
+    color: var(--pr-gold);
+    -webkit-text-stroke: .8px var(--pr-navy);
+    paint-order: stroke fill;
+}
+
+.mw {
+    position: relative;
+    max-width: 940px;
+    margin: 20px auto 0;
+    padding: 34px 22px 0;
+    z-index: 1;
+}
+
+.road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mg {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px clamp(12px, 3vw, 34px);
+}
+
+.mt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    background: linear-gradient(#fff 48%, color-mix(in srgb, var(--tc) 42%, #fff));
+    color: var(--pr-navy);
+    border: 4px solid var(--pr-navy);
+    border-radius: 90px 90px 28px 28px/74px 74px 28px 28px;
+    padding: 16px 10px 12px;
+    box-shadow: 0 8px 0 var(--pr-navy);
+    transition: transform .18s;
+}
+
+.mt:hover {
+    transform: translateY(-8px) rotate(-1.5deg);
+    color: var(--pr-navy);
+}
+
+.mt:nth-child(even):hover {
+    transform: translateY(-8px) rotate(1.5deg);
+}
+
+.mt .ic {
+    display: block;
+    margin: 0 auto 8px;
+    width: clamp(58px, 9vw, 92px);
+    transition: transform .25s;
+}
+
+.mt:hover .ic {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.mt h3 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(15px, 2.2vw, 22px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--pr-navy);
+}
+
+.nb {
+    position: absolute;
+    top: -22px;
+    left: -14px;
+    width: clamp(40px, 6vw, 56px);
+    filter: drop-shadow(0 3px 0 var(--pr-navy));
+}
+
+.st {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.st b {
+    font-size: clamp(18px, 3vw, 26px);
+    line-height: 1;
+    color: #fff;
+    -webkit-text-stroke: 1.5px var(--pr-navy);
+    paint-order: stroke fill;
+}
+
+.st b.on {
+    color: var(--pr-gold);
+}
+
+.mt.fin::after {
+    content: "✔";
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--pr-mint-deep);
+    color: #fff;
+    border: 3px solid var(--pr-navy);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+}
+
+.mt.nx {
+    animation: pr-jp 1.5s ease-in-out infinite;
+}
+
+@keyframes pr-jp {
+    50% { transform: translateY(-10px); }
+}
+
+.mt.nx .go {
+    position: absolute;
+    top: -50px;
+    right: -6px;
+    background: var(--pr-sun);
+    color: var(--pr-navy);
+    border: 3px solid var(--pr-navy);
+    border-radius: 14px;
+    padding: 2px 12px;
+    font: 800 14px "Fredoka", "Nunito", sans-serif;
+    white-space: nowrap;
+}
+
+.mt.nx .go::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    translate: -50%;
+    border: 7px solid transparent;
+    border-top-color: var(--pr-navy);
+    border-bottom: 0;
+}
+
+.bot {
+    position: relative;
+    z-index: 2;
+    max-width: 940px;
+    margin: 30px auto 0;
+    padding: 0 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.post {
+    position: relative;
+    transform: rotate(-4deg);
+    background: var(--pr-blue);
+    color: #fff;
+    border: 4px solid var(--pr-navy);
+    border-radius: 16px;
+    padding: 8px 18px;
+    font: 800 clamp(14px, 2.2vw, 21px)/1.15 "Fredoka", "Nunito", sans-serif;
+    text-align: center;
+    box-shadow: 0 5px 0 var(--pr-navy);
+}
+
+.post::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50%;
+    width: 14px;
+    height: 60px;
+    background: var(--pr-navy);
+}
+
+.chest {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: center;
+    color: var(--pr-navy);
+    padding: 0;
+}
+
+.chest svg {
+    width: clamp(110px, 18vw, 170px);
+    overflow: visible;
+}
+
+.chest .lid {
+    transform-origin: 12px 48px;
+    transition: transform .5s;
+}
+
+.chest.open .lid {
+    transform: rotate(-38deg);
+}
+
+.chest .gl {
+    opacity: 0;
+    transition: .4s;
+}
+
+.chest.open .gl {
+    opacity: 1;
+}
+
+.chest.shake {
+    animation: pr-sk .5s;
+}
+
+@keyframes pr-sk {
+    25% { rotate: -6deg; }
+    75% { rotate: 6deg; }
+}
+
+.chest span {
+    display: inline-block;
+    background: #fff;
+    color: var(--pr-navy);
+    border: 3px solid var(--pr-navy);
+    border-radius: 99px;
+    padding: 1px 14px;
+    font: 800 15px "Fredoka", "Nunito", sans-serif;
+    margin-top: 2px;
+}
+
+.pr-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 72px;
+    translate: -50%;
+    background: var(--pr-navy);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    padding: 9px 22px;
+    font: 700 16px "Fredoka", "Nunito", sans-serif;
+    z-index: 1085;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    text-align: center;
+    max-width: 90vw;
+    box-shadow: 0 8px 24px rgba(41, 40, 95, 0.28);
+}
+
+.pr-toast.show {
+    opacity: 1;
+}
+
+/* ===== DETAIL MISI ===== */
+.ds {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--pr-s1), var(--pr-s2));
+    padding: 24px 0 56px;
+}
+
+.ds .in {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.pill {
+    display: inline-block;
+    background: #fff;
+    color: var(--pr-navy);
+    border: 3px solid var(--pr-navy);
+    border-radius: 99px;
+    padding: 2px 16px;
+    font: 700 15px "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 4px 0 var(--pr-navy);
+    transition: transform .15s, box-shadow .15s;
+}
+
+a.pill:hover {
+    transform: translateY(-2px);
+    color: var(--pr-navy);
+}
+
+.rib {
+    display: inline-block;
+    margin: 12px 0 8px;
+    background: var(--pr-blue);
+    border: 4px solid var(--pr-navy);
+    border-radius: 26px;
+    padding: 2px 28px 6px;
+    box-shadow: 0 6px 0 var(--pr-navy);
+}
+
+.rib h1 {
+    margin: 0;
+    font-size: clamp(30px, 5.5vw, 52px);
+    line-height: 1.15;
+    color: #fff;
+    -webkit-text-stroke: 7px var(--pr-navy);
+    paint-order: stroke fill;
+    font-weight: 800;
+}
+
+.ds p {
+    margin: 6px 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pr-navy);
+}
+
+.big {
+    text-align: center;
+    flex: none;
+}
+
+.big .ic {
+    display: block;
+    width: clamp(96px, 16vw, 150px);
+    margin: auto;
+    animation: pr-bob 3s ease-in-out infinite;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dots a {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--pr-navy);
+    display: block;
+    transition: transform .15s;
+}
+
+.dots a:hover {
+    transform: scale(1.15);
+}
+
+.dots a.cur {
+    width: 34px;
+    border-radius: 99px;
+    background: var(--pr-navy);
+}
+
+.dots a.dn {
+    background: var(--pr-gold);
+}
+
+.wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 36px;
+}
+
+.pn {
+    position: relative;
+    background: var(--pr-card);
+    border: 4px solid var(--pr-navy);
+    border-radius: 28px;
+    padding: 36px 22px 24px;
+    margin: 44px 0 0;
+    box-shadow: 0 7px 0 var(--pr-navy);
+}
+
+.tab {
+    position: absolute;
+    top: -26px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.tab b {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--tc);
+    border: 4px solid var(--pr-navy);
+    font: 800 25px "Fredoka", "Nunito", sans-serif;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 0 var(--pr-navy);
+}
+
+.tab span {
+    margin-left: -14px;
+    background: color-mix(in srgb, var(--tc) 32%, #fff);
+    color: var(--pr-navy);
+    border: 4px solid var(--pr-navy);
+    border-radius: 0 99px 99px 0;
+    padding: 2px 22px 2px 26px;
+    font: 800 20px/1.3 "Fredoka", "Nunito", sans-serif;
+}
+
+.vid {
+    aspect-ratio: 16/9;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--pr-blue), #6C94FF);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--pr-navy);
+}
+
+.vid iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pl {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--pr-sun);
+    border: 4px solid var(--pr-navy);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    color: var(--pr-navy);
+    transition: transform .2s;
+    margin: auto;
+    padding-left: 5px;
+}
+
+.vid:hover .pl {
+    transform: scale(1.12);
+}
+
+.pr-btn {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    border: 3px solid var(--pr-navy);
+    background: var(--pr-sun);
+    color: var(--pr-navy);
+    border-radius: 99px;
+    padding: 5px 22px;
+    font: 800 16px "Fredoka", "Nunito", sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--pr-navy);
+    transition: transform .12s, box-shadow .12s;
+}
+
+.pr-btn:hover {
+    color: var(--pr-navy);
+    transform: translateY(-1px);
+}
+
+.pr-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--pr-navy);
+}
+
+.pr-btn.w {
+    background: #fff;
+}
+
+.pr-btn.g {
+    background: var(--pr-mint-deep);
+    color: #fff;
+}
+
+.yt i {
+    width: 30px;
+    height: 21px;
+    background: #FF0000;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 10px;
+    font-style: normal;
+}
+
+.lab {
+    font: 800 17px "Fredoka", "Nunito", sans-serif;
+    margin: 2px 0 10px;
+    color: var(--pr-navy);
+}
+
+.lab.x {
+    margin-top: 20px;
+    color: #C2600A;
+}
+
+.comps {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.cp {
+    width: 128px;
+    text-align: center;
+}
+
+.cp .ph {
+    height: 110px;
+    border-radius: 20px;
+    background: var(--pr-soft);
+    border: 3px solid var(--pr-line);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.cp .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+    background: #fff;
+}
+
+.cp .ph svg {
+    width: 72px;
+    height: 72px;
+}
+
+.cp.x .ph {
+    border: 3px dashed var(--pr-sun);
+    background: color-mix(in srgb, var(--pr-sun) 18%, var(--pr-card));
+}
+
+.cp b {
+    display: block;
+    margin-top: 6px;
+    line-height: 1.15;
+    color: var(--pr-navy);
+}
+
+.cp small {
+    color: var(--pr-mut);
+    font-size: 13px;
+    line-height: 1.15;
+    display: block;
+}
+
+.hint {
+    margin-top: 16px;
+    border-radius: 18px;
+    padding: 12px 16px;
+    background: color-mix(in srgb, var(--pr-sun) 22%, var(--pr-card));
+    border: 2px solid var(--pr-sun);
+    color: var(--pr-navy);
+}
+
+.hint.ok {
+    background: color-mix(in srgb, var(--pr-mint) 22%, var(--pr-card));
+    border-color: var(--pr-mint-deep);
+}
+
+.dip {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 10px 0 4px;
+}
+
+.dipb {
+    background: #2B2F3A;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 11px;
+}
+
+.dipb div {
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.dipb i {
+    width: 16px;
+    height: 44px;
+    background: #555B6B;
+    border-radius: 4px;
+    position: relative;
+    display: block;
+}
+
+.dipb i::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    height: 18px;
+    background: #E6E9F2;
+    border-radius: 3px;
+    bottom: 2px;
+}
+
+.dipb i.up::after {
+    bottom: auto;
+    top: 2px;
+    background: var(--pr-sun);
+}
+
+.dipb em {
+    font-style: normal;
+    display: block;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.win {
+    border: 3px solid var(--pr-navy);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.win > u {
+    display: block;
+    text-decoration: none;
+    background: var(--pr-navy);
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 12px;
+}
+
+.win img {
+    display: block;
+    width: 100%;
+}
+
+.win.only {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.win.only img {
+    background: #F9F9F9;
+}
+
+.cir {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 6px auto 0;
+    border: 3px solid var(--pr-line);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.rs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.rb {
+    border-radius: 22px;
+    padding: 14px;
+    text-align: center;
+    border: 3px solid var(--pr-navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.rb.a {
+    background: var(--pr-soft);
+}
+
+.rb.h {
+    background: color-mix(in srgb, var(--pr-mint) 26%, var(--pr-card));
+}
+
+.rb small {
+    font: 700 13px "Fredoka", "Nunito", sans-serif;
+    color: var(--pr-mut);
+}
+
+.rb strong {
+    font: 800 19px/1.2 "Fredoka", "Nunito", sans-serif;
+    color: var(--pr-navy);
+}
+
+.rb .ic {
+    width: 84px;
+    animation: pr-wg 1.2s ease-in-out infinite;
+}
+
+@keyframes pr-wg {
+    25% { transform: rotate(-7deg) scale(1.06); }
+    75% { transform: rotate(7deg) scale(1.06); }
+}
+
+.ar {
+    align-self: center;
+    font-size: 34px;
+    color: var(--pr-mut);
+}
+
+.pr-app details {
+    margin-top: 16px;
+    border: 2px solid var(--pr-sun);
+    border-radius: 18px;
+    padding: 8px 16px;
+    background: color-mix(in srgb, var(--pr-sun) 16%, var(--pr-card));
+}
+
+.pr-app summary {
+    cursor: pointer;
+    font: 700 17px "Fredoka", "Nunito", sans-serif;
+    color: var(--pr-navy);
+}
+
+.pr-app details ul {
+    margin: 6px 0 4px;
+    padding-left: 22px;
+}
+
+.earn {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.earn .pr-btn.on {
+    background: var(--pr-gold);
+    box-shadow: 0 4px 0 var(--pr-navy);
+}
+
+.nv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+}
+
+.cf {
+    position: fixed;
+    top: -30px;
+    font-size: 28px;
+    pointer-events: none;
+    animation: pr-dn 2.2s ease-in forwards;
+    z-index: 1090;
+}
+
+@keyframes pr-dn {
+    to { transform: translateY(110vh) rotate(540deg); }
+}
+
+/* ===== KARTU & FOTO SERAGAM ===== */
+.mt img.ic,
+.big img.ic,
+.rb img.ic,
+.pair img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid var(--pr-navy);
+    border-radius: 20px;
+    max-width: none;
+    max-height: none;
+}
+
+.mt img.ic {
+    width: min(104px, 80%);
+    height: auto;
+}
+
+.mt .ic.pair {
+    display: flex;
+    gap: 8px;
+    width: min(216px, 96%);
+}
+
+.pair img {
+    flex: 1;
+    min-width: 0;
+    width: 50%;
+    height: auto;
+}
+
+.big img.ic {
+    width: clamp(110px, 18vw, 160px);
+    height: auto;
+    border-width: 4px;
+    border-radius: 24px;
+}
+
+.big .ic.pair {
+    display: flex;
+    gap: 10px;
+    width: clamp(210px, 36vw, 330px);
+    margin: auto;
+}
+
+.rb img.ic {
+    width: 110px;
+    height: auto;
+}
+
+.rb .ic.pair {
+    display: flex;
+    gap: 8px;
+    width: 210px;
+    margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 820px) {
+    .rs { grid-template-columns: 1fr; }
+    .ar { transform: rotate(90deg); justify-self: center; }
+    .top { flex-wrap: wrap; }
+    .signw { order: -1; flex-basis: 100%; }
+}
+
+@media (max-width: 700px) {
+    .mt h3 {
+        min-height: 2.1em;
+        display: flex;
         align-items: center;
+        justify-content: center;
     }
-    .praktik-footer-copy {
-        font-size: 11px;
+    .mt .ic.pair {
+        width: min(104px, 80%);
     }
-}
-
-@media (max-width: 380px) {
-    .praktik-hero-title {
-        font-size: 26px;
+    .mt .pair img:nth-child(2) {
+        display: none;
     }
-    .praktik-hero-mascot {
-        width: 46px;
-        height: 48px;
-    }
-    .praktik-hero-mascot svg {
-        width: 46px;
-        height: 48px;
-    }
-    .praktik-card {
-        padding: 12px;
-    }
-    .praktik-card-thumb {
-        height: 135px;
-    }
-    .praktik-card-title {
-        font-size: 17.5px;
-    }
-    .praktik-search-input {
-        font-size: 12.5px;
-        height: 42px;
-    }
-}
-
-/* Modal Responsive */
-@media (max-width: 576px) {
-    #misiModal .modal-dialog {
-        margin: 12px;
-    }
-    #misiModal .modal-content {
-        border-radius: 18px !important;
-    }
-    #misiModal .modal-header {
-        padding: 16px 16px 0 !important;
-    }
-    #misiModal .modal-title {
-        font-size: 1.15rem !important;
-    }
-    #misiModal .modal-body {
-        padding: 14px 16px !important;
-    }
-    #misiVideoSim {
-        min-height: 150px !important;
-        padding: 16px 12px !important;
-    }
-    #misiPlayerHeading {
-        font-size: 1.1rem !important;
-    }
-    #misiModal .modal-footer {
-        padding: 0 16px 16px !important;
-        flex-direction: column-reverse;
-        gap: 10px;
-    }
-    #misiModal .modal-footer .btn {
+    .mt .pair img {
         width: 100%;
-        text-align: center;
+        flex: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .mg { gap: 44px 10px; }
+    .mw { padding: 34px 12px 0; }
+    .ds .in { flex-direction: column-reverse; align-items: flex-start; }
+    .sub { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pr-app *,
+    .cf {
+        animation: none !important;
+        transition: none !important;
     }
 }
