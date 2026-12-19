@@ -38,6 +38,51 @@ return [
         ],
     ],
     [
+        'slug' => 'kenal-crowpi', 'judul' => 'Kenal CrowPi',
+        'ringkas' => 'Komputer mini dalam koper, penuh sensor.',
+        'bagian' => [
+            [
+                'judul' => 'CrowPi itu apa?',
+                'isi' => [
+                    'CrowPi dibuat oleh perusahaan <strong>Elecrow</strong>. Di dalam kopernya ada komputer kecil <strong>Raspberry Pi</strong>, layar, dan banyak sensor.',
+                    'Jadi kamu bisa belajar membuat program tanpa harus menyambung kabel sendiri satu per satu.',
+                ],
+                'gambar' => ['crowpi-koper.jpg', 'Koper CrowPi dengan layar Scratch', 'CrowPi sedang menjalankan Scratch.'],
+            ],
+            [
+                'judul' => 'Apa saja isinya?',
+                'daftar' => [
+                    '🖥️ <strong>Layar</strong> untuk menjalankan Scratch.',
+                    '🔘 <strong>Tombol</strong> hijau dan kuning.',
+                    '🔴 <strong>Layar lampu titik-titik dan angka</strong>.',
+                    '🧪 <strong>Sensor</strong> suara, gerak, sentuh, miring, dan jarak.',
+                    '🔔 <strong>Aktuator</strong> seperti buzzer, relay, dan motor getar.',
+                    '🧱 <strong>Breadboard</strong> untuk merakit rangkaian sendiri.',
+                ],
+                'gambar' => ['crowpi-papan.jpg', 'Papan CrowPi dilihat dari atas', 'Papan CrowPi dari atas. Tombol kuning dan hijau terlihat jelas.'],
+            ],
+            [
+                'judul' => 'Rahasia nomor GPIO',
+                'isi' => ['Setiap alat punya nomor "rumah" yang disebut <strong>GPIO</strong>. Di Scratch kita memanggil alat lewat nomor itu.'],
+                'daftar' => [
+                    'Buzzer → GPIO 18',
+                    'Relay → GPIO 21',
+                    'Sensor gerak → GPIO 23',
+                    'Sensor miring → GPIO 22',
+                    'Sensor sentuh → GPIO 17',
+                    'Motor getar → GPIO 27',
+                    'Sensor suara → GPIO 24',
+                    'Tombol atas → GPIO 26',
+                ],
+            ],
+        ],
+        'fakta' => 'Scratch memakai nomor GPIO dengan sistem "BCM", jadi nomor 0 sampai 27 saja.',
+        'kuis' => [
+            ['tanya' => 'Buzzer tinggal di GPIO nomor...', 'opsi' => ['18', '5', '99'], 'benar' => 0],
+            ['tanya' => 'Komputer kecil di dalam CrowPi bernama...', 'opsi' => ['Raspberry Pi', 'Blueberry Pie', 'Banana Pi'], 'benar' => 0],
+        ],
+    ],
+    [
         'slug' => 'kenal-scratch', 'judul' => 'Kenal Scratch',
         'ringkas' => 'Membuat program dengan menyusun blok, seperti bermain lego.',
         'bagian' => [
@@ -152,48 +197,38 @@ return [
         ],
     ],
     [
-        'slug' => 'kenal-crowpi', 'judul' => 'Kenal CrowPi',
-        'ringkas' => 'Komputer mini dalam koper, penuh sensor.',
+        'slug' => 'keselamatan-crowpi', 'judul' => 'Keselamatan Penggunaan CrowPi',
+        'ringkas' => 'Aturan aman dan rapi saat belajar dan bereksperimen dengan CrowPi.',
         'bagian' => [
             [
-                'judul' => 'CrowPi itu apa?',
+                'judul' => 'Kenapa harus berhati-hati dengan CrowPi?',
                 'isi' => [
-                    'CrowPi dibuat oleh perusahaan <strong>Elecrow</strong>. Di dalam kopernya ada komputer kecil <strong>Raspberry Pi</strong>, layar, dan banyak sensor.',
-                    'Jadi kamu bisa belajar membuat program tanpa harus menyambung kabel sendiri satu per satu.',
+                    'CrowPi memakai <strong>listrik</strong> dari adaptor dan punya banyak komponen elektronik kecil yang peka. Kalau kita menggunakannya dengan hati-hati, belajar IoT jadi aman dan CrowPi awet dipakai bersama!',
+                    'Selain menjaga diri kita sendiri, merawat CrowPi juga membantu teman-teman lain bisa terus memakainya.',
                 ],
-                'gambar' => ['crowpi-koper.jpg', 'Koper CrowPi dengan layar Scratch', 'CrowPi sedang menjalankan Scratch.'],
             ],
             [
-                'judul' => 'Apa saja isinya?',
+                'judul' => 'Aturan keselamatan sebelum dan saat praktik',
                 'daftar' => [
-                    '🖥️ <strong>Layar</strong> untuk menjalankan Scratch.',
-                    '🔘 <strong>Tombol</strong> hijau dan kuning.',
-                    '🔴 <strong>Layar lampu titik-titik dan angka</strong>.',
-                    '🧪 <strong>Sensor</strong> suara, gerak, sentuh, miring, dan jarak.',
-                    '🔔 <strong>Aktuator</strong> seperti buzzer, relay, dan motor getar.',
-                    '🧱 <strong>Breadboard</strong> untuk merakit rangkaian sendiri.',
+                    '👐 <strong>Tangan harus kering dan bersih</strong>: jangan menyentuh papan CrowPi atau kabel daya dengan tangan basah.',
+                    '⚡ <strong>Jangan colok-lepas kabel sembarangan</strong>: pasang kabel dan komponen saat CrowPi masih mati, dan minta pendamping memeriksa dulu sebelum dinyalakan.',
+                    '🔍 <strong>Gunakan komponen sesuai misi</strong>: jangan menekan papan terlalu keras, menempelkan benda logam ke pin, atau memutar saklar sembarangan.',
+                    '🥤 <strong>Jauhkan makanan dan minuman</strong>: air atau remah makanan bisa membuat papan elektronik rusak dan korsleting.',
                 ],
-                'gambar' => ['crowpi-papan.jpg', 'Papan CrowPi dilihat dari atas', 'Papan CrowPi dari atas. Tombol kuning dan hijau terlihat jelas.'],
             ],
             [
-                'judul' => 'Rahasia nomor GPIO',
-                'isi' => ['Setiap alat punya nomor "rumah" yang disebut <strong>GPIO</strong>. Di Scratch kita memanggil alat lewat nomor itu.'],
+                'judul' => 'Langkah aman setelah selesai belajar',
                 'daftar' => [
-                    'Buzzer → GPIO 18',
-                    'Relay → GPIO 21',
-                    'Sensor gerak → GPIO 23',
-                    'Sensor miring → GPIO 22',
-                    'Sensor sentuh → GPIO 17',
-                    'Motor getar → GPIO 27',
-                    'Sensor suara → GPIO 24',
-                    'Tombol atas → GPIO 26',
+                    '💻 <strong>Matikan sistem dulu (Shutdown)</strong> di layar Raspberry Pi sebelum mencabut kabel daya.',
+                    '🔽 <strong>Turunkan saklar DIP kembali</strong> ke posisi mati agar komponen tidak berebut pin saat dipakai berikutnya.',
+                    '🧰 <strong>Rapikan dan tutup koper CrowPi</strong> dengan pelan setelah semua kabel tersimpan rapi.',
                 ],
             ],
         ],
-        'fakta' => 'Scratch memakai nomor GPIO dengan sistem "BCM", jadi nomor 0 sampai 27 saja.',
+        'fakta' => 'Mematikan Raspberry Pi lewat menu Shutdown sebelum mencabut listrik menjaga data dan kartu memori CrowPi tetap aman dari kerusakan!',
         'kuis' => [
-            ['tanya' => 'Buzzer tinggal di GPIO nomor...', 'opsi' => ['18', '5', '99'], 'benar' => 0],
-            ['tanya' => 'Komputer kecil di dalam CrowPi bernama...', 'opsi' => ['Raspberry Pi', 'Blueberry Pie', 'Banana Pi'], 'benar' => 0],
+            ['tanya' => 'Bagaimana kondisi tangan yang aman saat menyentuh CrowPi?', 'opsi' => ['Basah setelah cuci tangan', 'Kering dan bersih', 'Berlumuran makanan'], 'benar' => 1],
+            ['tanya' => 'Apa yang harus dilakukan sebelum mencabut kabel listrik CrowPi?', 'opsi' => ['Langsung tarik kabelnya', 'Tutup paksa kopernya', 'Matikan sistem lewat menu Shutdown dulu'], 'benar' => 2],
         ],
     ],
     [
