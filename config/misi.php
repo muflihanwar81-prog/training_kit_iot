@@ -7,7 +7,7 @@ return [
         'judul' => 'Buzzer Bunyi',
         'video' => null,
         'deskripsi' => 'Bunyikan buzzer setengah detik, lalu matikan.',
-        'gambar_blok' => 'img/praktik/misi-1.jpg',
+        'gambar_blok' => 'img/praktik/misi-1.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'buzzer', 'nama' => 'Buzzer', 'ket' => 'GPIO 18', 'foto' => 'img/praktik/ri-buzzer.jpg', 'tambahan' => false],
@@ -33,7 +33,7 @@ return [
         'judul' => 'Tombol dan Buzzer',
         'video' => null,
         'deskripsi' => 'Tekan tombol, buzzer berbunyi.',
-        'gambar_blok' => 'img/praktik/misi-2.jpg',
+        'gambar_blok' => 'img/praktik/misi-2.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'button', 'nama' => 'Tombol atas', 'ket' => 'GPIO 26', 'foto' => 'img/praktik/ph-button.jpg', 'tambahan' => false],
@@ -60,7 +60,7 @@ return [
         'judul' => 'Kontrol Relay',
         'video' => null,
         'deskripsi' => 'Nyalakan relay 1 detik, lalu matikan.',
-        'gambar_blok' => 'img/praktik/misi-3.jpg',
+        'gambar_blok' => 'img/praktik/misi-3.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'relay', 'nama' => 'Relay', 'ket' => 'GPIO 21', 'foto' => 'img/praktik/ri-relay.jpg', 'tambahan' => false],
@@ -86,7 +86,7 @@ return [
         'judul' => 'Deteksi Gerak',
         'video' => null,
         'deskripsi' => 'Kucing memberi tahu kalau ada gerakan.',
-        'gambar_blok' => 'img/praktik/misi-4.jpg',
+        'gambar_blok' => 'img/praktik/misi-4.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'pir', 'nama' => 'Sensor gerak', 'ket' => 'GPIO 23', 'foto' => 'img/praktik/ri-pir.jpg', 'tambahan' => false],
@@ -113,7 +113,7 @@ return [
         'judul' => 'Sensor Miring',
         'video' => null,
         'deskripsi' => 'Miringkan papan, kucing ikut menoleh.',
-        'gambar_blok' => 'img/praktik/misi-5.jpg',
+        'gambar_blok' => 'img/praktik/misi-5.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'tilt', 'nama' => 'Sensor miring', 'ket' => 'GPIO 22', 'foto' => 'img/praktik/ri-tilt.jpg', 'tambahan' => false],
@@ -139,7 +139,7 @@ return [
         'judul' => 'Sensor Sentuh',
         'video' => null,
         'deskripsi' => 'Sentuh sensor, buzzer berbunyi.',
-        'gambar_blok' => 'img/praktik/misi-6.jpg',
+        'gambar_blok' => 'img/praktik/misi-6.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'touch', 'nama' => 'Sensor sentuh', 'ket' => 'GPIO 17', 'foto' => 'img/praktik/ri-touch.jpg', 'tambahan' => false],
@@ -166,7 +166,7 @@ return [
         'judul' => 'Motor Getar',
         'video' => null,
         'deskripsi' => 'Buat papan bergetar sebentar.',
-        'gambar_blok' => 'img/praktik/misi-7.jpg',
+        'gambar_blok' => 'img/praktik/misi-7.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'vib', 'nama' => 'Motor getar', 'ket' => 'GPIO 27', 'foto' => 'img/praktik/ri-vib.jpg', 'tambahan' => false],
@@ -192,7 +192,7 @@ return [
         'judul' => 'LED Berkedip',
         'video' => null,
         'deskripsi' => 'Rakit rangkaian kecil, LED berkedip.',
-        'gambar_blok' => 'img/praktik/misi-8.jpg',
+        'gambar_blok' => 'img/praktik/misi-8.svg',
         'gambar_rangkaian' => 'img/praktik/cir-8.jpg',
         'alat' => [
             ['k' => 'bread', 'nama' => 'Breadboard', 'ket' => 'papan rakit', 'foto' => 'img/praktik/ph-bread.jpg', 'tambahan' => false],
@@ -222,7 +222,7 @@ return [
         'judul' => 'Sensor Suara',
         'video' => null,
         'deskripsi' => 'Tepuk tangan, kucing mendengar.',
-        'gambar_blok' => 'img/praktik/misi-9.jpg',
+        'gambar_blok' => 'img/praktik/misi-9.svg',
         'gambar_rangkaian' => null,
         'alat' => [
             ['k' => 'mic', 'nama' => 'Sensor suara', 'ket' => 'GPIO 24', 'foto' => 'img/praktik/ri-mic.jpg', 'tambahan' => false],
