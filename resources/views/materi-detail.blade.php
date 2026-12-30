@@ -29,7 +29,7 @@
                     <span aria-hidden="true">←</span> Kembali ke Peta Level
                 </a>
                 <div class="detail-level-info">
-                    <span class="detail-level-pill">Level {{ $levelNumber ?? 1 }} dari {{ $totalLevels ?? 5 }}</span>
+                    <span class="detail-level-pill">Level {{ $levelNumber ?? 1 }} dari {{ $totalLevels ?? 6 }}</span>
                     <span class="level-status status-active" id="detailStatusBadge">Sedang Dipelajari</span>
                 </div>
             </div>
@@ -91,6 +91,13 @@
                                     <path d="M50 22v8M50 70v8M22 50h8M70 50h8M30 30l6 6M64 64l6 6M70 30l-6 6M36 64l-6 6" stroke-width="7"/>
                                     <path d="M14 30q8-18 28-18" stroke="#FF7B7B"/><path d="M34 6l8 6-8 7" stroke="#FF7B7B"/>
                                     <path d="M86 70q-8 18-28 18" stroke="#6EE7B7"/><path d="M66 94l-8-6 8-7" stroke="#6EE7B7"/>
+                                    @break
+                                @case('keselamatan-crowpi')
+                                    <path d="M50 14L22 25v24c0 19 12 31 28 38 16-7 28-19 28-38V25L50 14z" fill="#6EE7B7"/>
+                                    <path d="M50 24L31 31v17c0 13 8 22 19 27 11-5 19-14 19-27V31L50 24z" fill="#fff" stroke-width="3"/>
+                                    <path d="M39 50l8 8 15-16" stroke="#0FBD8C" stroke-width="5.5"/>
+                                    <circle cx="78" cy="22" r="9" fill="#FFBE65"/>
+                                    <path d="M78 18v5M78 26h.01" stroke-width="3"/>
                                     @break
                                 @default
                                     <path d="M40 30v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8" />
@@ -167,6 +174,11 @@
                             ['ikon' => 'case', 'warna' => 'ex-blue', 'nama' => 'Koper Praktis', 'desc' => 'Semua komponen rapi dalam satu koper tanpa kabel ribet.'],
                             ['ikon' => 'screen', 'warna' => 'ex-orange', 'nama' => 'Layar & Tombol', 'desc' => 'Punya layar Scratch dan tombol warna-warni siap pakai.'],
                             ['ikon' => 'board', 'warna' => 'ex-mint', 'nama' => 'Papan Sensor Lengkap', 'desc' => 'Ada sensor suara, gerak, buzzer, dan lampu di satu papan.'],
+                        ],
+                        'keselamatan-crowpi' => [
+                            ['ikon' => 'dryhands', 'warna' => 'ex-blue', 'nama' => 'Tangan Kering', 'desc' => 'Pastikan tangan kering dan bebas air sebelum menyentuh CrowPi.'],
+                            ['ikon' => 'poweroff', 'warna' => 'ex-orange', 'nama' => 'Shutdown Dulu', 'desc' => 'Matikan sistem di layar sebelum mencabut kabel adaptor.'],
+                            ['ikon' => 'tidycase', 'warna' => 'ex-mint', 'nama' => 'Simpan Rapi', 'desc' => 'Turunkan saklar dan tutup koper CrowPi pelan-pelan setelah selesai.'],
                         ],
                     ];
                     $contohList = $contohMap[$materi['slug']] ?? $contohMap['apa-itu-iot'];
@@ -258,6 +270,21 @@
                                             <circle cx="30" cy="62" r="4" fill="#FFBE65"/>
                                             <circle cx="42" cy="62" r="4" fill="#6EE7B7"/>
                                             <circle cx="54" cy="62" r="4" fill="#FF7B7B"/>
+                                            @break
+                                        @case('dryhands')
+                                            <circle cx="40" cy="40" r="24" fill="#6EE7B7"/>
+                                            <path d="M29 41l7 7 15-16" stroke="#fff" stroke-width="5"/>
+                                            <path d="M20 20l40 40" stroke="#FF7B7B" stroke-width="4" opacity="0"/>
+                                            @break
+                                        @case('poweroff')
+                                            <circle cx="40" cy="42" r="22" fill="#FFBE65"/>
+                                            <path d="M40 24v16" stroke="#262756" stroke-width="5"/>
+                                            <path d="M30 31a14 14 0 1 0 20 0" stroke="#262756" stroke-width="4.5"/>
+                                            @break
+                                        @case('tidycase')
+                                            <path d="M32 24v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/>
+                                            <rect x="14" y="24" width="52" height="40" rx="8" fill="#66C4FF"/>
+                                            <path d="M30 44l7 7 14-14" stroke="#fff" stroke-width="5"/>
                                             @break
                                         @default
                                             <rect x="18" y="22" width="44" height="36" rx="8" fill="#6EE7B7"/>

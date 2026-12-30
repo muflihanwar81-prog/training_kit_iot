@@ -44,7 +44,7 @@
             <div class="level-header-bar">
                 <div>
                     <h2 class="level-heading">Peta Perjalanan Belajar IoT Kids</h2>
-                    <p class="level-sub">Selesaikan setiap level secara berurutan dari Level 1 sampai Level 5!</p>
+                    <p class="level-sub">Selesaikan setiap level secara berurutan dari Level 1 sampai Level {{ count($levels) }}!</p>
                 </div>
                 <div class="level-summary-actions">
                     <div class="realtime-progress-box" aria-live="polite">
@@ -140,6 +140,15 @@
                                                     <path d="M25 30l8 8M72 36l-8 6M76 74l-8-6" stroke="#FFBE65" stroke-dasharray="3 4"/>
                                                     <path d="M14 82q8-8 16 0M18 88q4-4 8 0" stroke="#FF7B7B" stroke-width="3"/>
                                                     @break
+                                                    
+                                                @case('kenal-crowpi')
+                                                    <path d="M40 30v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8" />
+                                                    <rect x="12" y="30" width="76" height="56" rx="10" fill="#4B4E96"/>
+                                                    <rect x="22" y="38" width="56" height="30" rx="4" fill="#6EE7B7"/>
+                                                    <path d="M32 54l6-6 8 8 8-12 14 12" stroke-width="3"/>
+                                                    <circle cx="30" cy="77" r="3" fill="#FFBE65"/><circle cx="42" cy="77" r="3" fill="#FFBE65"/>
+                                                    <circle cx="54" cy="77" r="3" fill="#FF7B7B"/><circle cx="66" cy="77" r="3" fill="#8CB3FF"/>
+                                                    @break
 
                                                 @case('kenal-scratch')
                                                     <path d="M18 54l4-24 14 12h16l14-12 4 24q4 24-26 24T18 54z" fill="#FFBE65"/>
@@ -169,14 +178,14 @@
                                                     <path d="M86 70q-8 18-28 18" stroke="#6EE7B7"/><path d="M66 94l-8-6 8-7" stroke="#6EE7B7"/>
                                                     @break
 
-                                                @case('kenal-crowpi')
-                                                    <path d="M40 30v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8" />
-                                                    <rect x="12" y="30" width="76" height="56" rx="10" fill="#4B4E96"/>
-                                                    <rect x="22" y="38" width="56" height="30" rx="4" fill="#6EE7B7"/>
-                                                    <path d="M32 54l6-6 8 8 8-12 14 12" stroke-width="3"/>
-                                                    <circle cx="30" cy="77" r="3" fill="#FFBE65"/><circle cx="42" cy="77" r="3" fill="#FFBE65"/>
-                                                    <circle cx="54" cy="77" r="3" fill="#FF7B7B"/><circle cx="66" cy="77" r="3" fill="#8CB3FF"/>
+                                                @case('keselamatan-crowpi')
+                                                    <path d="M50 14L22 25v24c0 19 12 31 28 38 16-7 28-19 28-38V25L50 14z" fill="#6EE7B7"/>
+                                                    <path d="M50 24L31 31v17c0 13 8 22 19 27 11-5 19-14 19-27V31L50 24z" fill="#fff" stroke-width="3"/>
+                                                    <path d="M39 50l8 8 15-16" stroke="#0FBD8C" stroke-width="5.5"/>
+                                                    <circle cx="78" cy="22" r="9" fill="#FFBE65"/>
+                                                    <path d="M78 18v5M78 26h.01" stroke-width="3"/>
                                                     @break
+
                                             @endswitch
                                             </svg>
                                         </div>
@@ -402,7 +411,7 @@
                     if (next) {
                         showToast(`Hebat! ${levelsData[idx].label} selesai, ${next.label} terbuka!`, '🎉');
                     } else {
-                        showToast('Luar biasa! Semua 5 level berhasil kamu selesaikan!', '🏆');
+                        showToast(`Luar biasa! Semua ${levelsData.length} level berhasil kamu selesaikan!`, '🏆');
                     }
                 } catch (e) {}
             }
