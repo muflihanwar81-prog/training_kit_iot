@@ -120,7 +120,7 @@
                 @endphp
 
                 @foreach ($bagianUtama as $b)
-                    <section class="detail-card">
+                    <section class="detail-card" data-card-check="bagian-{{ $loop->index }}">
                         <h2 class="detail-section-title">
                             <span class="step-no">{{ $loop->iteration }}</span>
                             <span>{{ $b['judul'] }}</span>
@@ -144,6 +144,13 @@
                                 <figcaption>{{ $b['gambar'][2] }}</figcaption>
                             </figure>
                         @endif
+
+                        <div class="detail-card-footer">
+                            <button type="button" class="btn-card-check" data-card-check-btn aria-pressed="false">
+                                <span class="check-box-icon" aria-hidden="true">✓</span>
+                                <span class="check-btn-label">Tandai Sudah Dibaca</span>
+                            </button>
+                        </div>
                     </section>
                 @endforeach
 
@@ -184,7 +191,7 @@
                     $contohList = $contohMap[$materi['slug']] ?? $contohMap['apa-itu-iot'];
                 @endphp
 
-                <section class="detail-card detail-examples-card">
+                <section class="detail-card detail-examples-card" data-card-check="examples">
                     <div class="detail-examples-head">
                         <h2 class="detail-section-title mb-1">
                             <span class="step-no step-star">★</span>
@@ -299,11 +306,18 @@
                             </div>
                         @endforeach
                     </div>
+
+                    <div class="detail-card-footer">
+                        <button type="button" class="btn-card-check" data-card-check-btn aria-pressed="false">
+                            <span class="check-box-icon" aria-hidden="true">✓</span>
+                            <span class="check-btn-label">Tandai Sudah Dibaca</span>
+                        </button>
+                    </div>
                 </section>
 
                 {{-- 6. Kotak "Tahukah Kamu?" --}}
                 @if (!empty($materi['fakta']))
-                    <section class="detail-card materi-fakta">
+                    <section class="detail-card materi-fakta" data-card-check="fakta">
                         <div class="fakta-row">
                             <span class="fakta-icon" aria-hidden="true">💡</span>
                             <div>
@@ -311,10 +325,23 @@
                                 <p class="materi-teks mb-0">{{ $materi['fakta'] }}</p>
                             </div>
                         </div>
+                        <div class="detail-card-footer">
+                            <button type="button" class="btn-card-check" data-card-check-btn aria-pressed="false">
+                                <span class="check-box-icon" aria-hidden="true">✓</span>
+                                <span class="check-btn-label">Tandai Sudah Dibaca</span>
+                            </button>
+                        </div>
                     </section>
                 @endif
 
                 {{-- 7. Tombol Sebelumnya, Selesaikan Level, & Selanjutnya --}}
+                <div class="cards-progress-bar" aria-live="polite">
+                    <span class="cards-progress-pill" id="cardsProgressPill">
+                        ✓ <span id="cardsCheckedCount">0</span> / <span id="cardsTotalCount">0</span> Kartu Materi Dicentang
+                    </span>
+                    <span class="cards-progress-hint" id="cardsProgressHint">Centang semua kartu di atas untuk lanjut ke tahap berikutnya!</span>
+                </div>
+
                 <nav class="detail-bottom-nav" aria-label="Navigasi Materi">
                     <div class="nav-left">
                         @if ($sebelumnya)
@@ -330,15 +357,15 @@
 
                     <div class="nav-right">
                         @if ($berikutnya)
-                            <button type="button" class="btn-selesai-belajar" id="btnSelesaiBelajar">
+                            <button type="button" class="btn-selesai-belajar is-locked-next" id="btnSelesaiBelajar" aria-disabled="true">
                                 Selesaikan Level ✓
                             </button>
-                            <a href="{{ route('materi.show', $berikutnya['slug']) }}" class="btn-nav btn-nav-next" id="btnLanjutLevel">
-                                Selanjutnya →
+                            <a href="{{ route('materi.show', $berikutnya['slug']) }}" class="btn-nav btn-nav-next is-locked-next" id="btnLanjutLevel" aria-disabled="true">
+                                🔒 Selanjutnya →
                             </a>
                         @else
-                            <a href="{{ route('materi') }}" class="btn-nav btn-selesai-final" id="btnSelesaikanLevel">
-                                Selesaikan Level 🏆
+                            <a href="{{ route('materi') }}" class="btn-nav btn-selesai-final is-locked-next" id="btnSelesaikanLevel" aria-disabled="true">
+                                🔒 Selesaikan Level 🏆
                             </a>
                         @endif
                     </div>
@@ -369,6 +396,7 @@
         (() => {
             const STORAGE_KEY = 'iot_kids_materi_levels_v1';
             const JUST_COMPLETED_KEY = 'iot_kids_materi_just_completed';
+            const CARDS_STORAGE_KEY = 'iot_kids_materi_cards_v1';
             const currentSlug = @json($materi['slug']);
             const prevSlug = @json($sebelumnya['slug'] ?? null);
             const nextTitle = @json($berikutnya['judul'] ?? null);
@@ -384,6 +412,31 @@
                 } catch (e) {
                     return { completed: [] };
                 }
+            }
+
+            function readCheckedCardsMap() {
+                try {
+                    const raw = localStorage.getItem(CARDS_STORAGE_KEY);
+                    if (!raw) return {};
+                    const parsed = JSON.parse(raw);
+                    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function getCheckedCardKeys() {
+                const map = readCheckedCardsMap();
+                const list = map[currentSlug];
+                return Array.isArray(list) ? list : [];
+            }
+
+            function saveCheckedCardKeys(keys) {
+                try {
+                    const map = readCheckedCardsMap();
+                    map[currentSlug] = keys;
+                    localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(map));
+                } catch (e) {}
             }
 
             function markCompleted(slug) {
@@ -411,22 +464,124 @@
             const completeBtn = document.getElementById('btnSelesaiBelajar');
             const nextBtn = document.getElementById('btnLanjutLevel');
             const finalBtn = document.getElementById('btnSelesaikanLevel');
+            const cardEls = Array.from(document.querySelectorAll('#materiContentBody .detail-card[data-card-check]'));
+            const cardsProgressPill = document.getElementById('cardsProgressPill');
+            const cardsCheckedCountEl = document.getElementById('cardsCheckedCount');
+            const cardsTotalCountEl = document.getElementById('cardsTotalCount');
+            const cardsProgressHintEl = document.getElementById('cardsProgressHint');
+
+            function areAllCardsChecked() {
+                if (cardEls.length === 0) return true;
+                const checked = getCheckedCardKeys();
+                return cardEls.every((el) => checked.includes(el.dataset.cardCheck));
+            }
+
+            function promptUncheckedCard() {
+                const checked = getCheckedCardKeys();
+                const unchecked = cardEls.find((el) => !checked.includes(el.dataset.cardCheck));
+                const doneCount = cardEls.filter((el) => checked.includes(el.dataset.cardCheck)).length;
+                showToast(`Centang semua kartu materi dulu ya! (${doneCount} dari ${cardEls.length} kartu)`);
+                if (unchecked) {
+                    unchecked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    unchecked.classList.remove('is-needs-check');
+                    void unchecked.offsetWidth;
+                    unchecked.classList.add('is-needs-check');
+                    setTimeout(() => unchecked.classList.remove('is-needs-check'), 1200);
+                }
+            }
+
+            function syncCardsUI() {
+                const checked = getCheckedCardKeys();
+                let doneCount = 0;
+
+                cardEls.forEach((card) => {
+                    const key = card.dataset.cardCheck;
+                    const isChecked = checked.includes(key);
+                    if (isChecked) doneCount++;
+
+                    card.classList.toggle('is-checked', isChecked);
+                    const btn = card.querySelector('[data-card-check-btn]');
+                    if (btn) {
+                        btn.classList.toggle('is-checked', isChecked);
+                        btn.setAttribute('aria-pressed', String(isChecked));
+                        const label = btn.querySelector('.check-btn-label');
+                        if (label) {
+                            label.textContent = isChecked ? 'Sudah Dibaca!' : 'Tandai Sudah Dibaca';
+                        }
+                    }
+                });
+
+                const allChecked = doneCount === cardEls.length;
+                if (cardsCheckedCountEl) cardsCheckedCountEl.textContent = String(doneCount);
+                if (cardsTotalCountEl) cardsTotalCountEl.textContent = String(cardEls.length);
+                if (cardsProgressPill) cardsProgressPill.classList.toggle('is-all-checked', allChecked);
+                if (cardsProgressHintEl) {
+                    cardsProgressHintEl.textContent = allChecked
+                        ? 'Hebat! Semua kartu sudah dicentang, kamu bisa lanjut ke tahap berikutnya!'
+                        : 'Centang semua kartu di atas untuk lanjut ke tahap berikutnya!';
+                }
+
+                if (completeBtn) {
+                    completeBtn.classList.toggle('is-locked-next', !allChecked);
+                    completeBtn.setAttribute('aria-disabled', String(!allChecked));
+                }
+                if (nextBtn) {
+                    nextBtn.classList.toggle('is-locked-next', !allChecked);
+                    nextBtn.setAttribute('aria-disabled', String(!allChecked));
+                    nextBtn.textContent = allChecked ? 'Selanjutnya →' : '🔒 Selanjutnya →';
+                }
+                if (finalBtn) {
+                    finalBtn.classList.toggle('is-locked-next', !allChecked);
+                    finalBtn.setAttribute('aria-disabled', String(!allChecked));
+                    finalBtn.textContent = allChecked ? 'Selesaikan Level 🏆' : '🔒 Selesaikan Level 🏆';
+                }
+            }
 
             function syncCompletionUI() {
                 const progress = readProgress();
                 const isDone = progress.completed.includes(currentSlug);
+                const allChecked = areAllCardsChecked();
                 if (statusBadge) {
                     statusBadge.className = 'level-status ' + (isDone ? 'status-done' : 'status-active');
                     statusBadge.textContent = isDone ? 'Selesai' : 'Sedang Dipelajari';
                 }
                 if (completeBtn) {
-                    completeBtn.classList.toggle('is-done', isDone);
-                    completeBtn.textContent = isDone ? '✓ Level Selesai' : 'Selesaikan Level ✓';
+                    completeBtn.classList.toggle('is-done', isDone && allChecked);
+                    completeBtn.textContent = (isDone && allChecked)
+                        ? '✓ Level Selesai'
+                        : (allChecked ? 'Selesaikan Level ✓' : '🔒 Selesaikan Level ✓');
                 }
             }
 
+            cardEls.forEach((card) => {
+                const btn = card.querySelector('[data-card-check-btn]');
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    const key = card.dataset.cardCheck;
+                    const checked = getCheckedCardKeys().slice();
+                    const idx = checked.indexOf(key);
+                    const nowChecked = idx === -1;
+                    if (nowChecked) {
+                        checked.push(key);
+                    } else {
+                        checked.splice(idx, 1);
+                    }
+                    saveCheckedCardKeys(checked);
+                    syncCardsUI();
+                    syncCompletionUI();
+
+                    if (nowChecked && areAllCardsChecked()) {
+                        showToast('🎉 Semua kartu sudah dicentang! Sekarang kamu bisa lanjut ke tahap berikutnya!');
+                    }
+                });
+            });
+
             if (completeBtn) {
                 completeBtn.addEventListener('click', () => {
+                    if (!areAllCardsChecked()) {
+                        promptUncheckedCard();
+                        return;
+                    }
                     markCompleted(currentSlug);
                     syncCompletionUI();
                     if (nextTitle) {
@@ -436,17 +591,28 @@
             }
 
             if (nextBtn) {
-                nextBtn.addEventListener('click', () => {
+                nextBtn.addEventListener('click', (e) => {
+                    if (!areAllCardsChecked()) {
+                        e.preventDefault();
+                        promptUncheckedCard();
+                        return;
+                    }
                     markCompleted(currentSlug);
                 });
             }
 
             if (finalBtn) {
-                finalBtn.addEventListener('click', () => {
+                finalBtn.addEventListener('click', (e) => {
+                    if (!areAllCardsChecked()) {
+                        e.preventDefault();
+                        promptUncheckedCard();
+                        return;
+                    }
                     markCompleted(currentSlug);
                 });
             }
 
+            syncCardsUI();
             syncCompletionUI();
         })();
     </script>

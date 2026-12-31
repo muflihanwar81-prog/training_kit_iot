@@ -995,6 +995,142 @@
   border-color:var(--orange);
 }
 
+/* Status & Tombol Centang Per Card */
+.detail-card{
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+
+.detail-card.is-checked{
+  border-color:#1FB88A;
+  box-shadow:0 8px 22px rgba(31,184,138,.14);
+}
+
+.detail-card.is-needs-check{
+  border-color:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,189,97,.45),0 10px 24px rgba(41,40,95,.1);
+  animation:nodeShake .38s ease;
+}
+
+.detail-card-footer{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:18px;
+  padding-top:14px;
+  border-top:2px dashed #E6ECFF;
+}
+
+.detail-card.materi-fakta .detail-card-footer{
+  border-top-color:#F5D49B;
+}
+
+.btn-card-check{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 18px 8px 10px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--navy);
+  border:2.5px solid var(--navy);
+  box-shadow:0 3px 0 var(--navy);
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background-color .18s ease;
+}
+
+.btn-card-check:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 var(--navy);
+  background:#F8FAFF;
+}
+
+.btn-card-check:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--navy);
+}
+
+.btn-card-check .check-box-icon{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  border:2.5px solid var(--navy);
+  background:#F4F7FF;
+  color:transparent;
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  font-weight:900;
+  line-height:1;
+  transition:background-color .18s ease,color .18s ease;
+}
+
+.btn-card-check.is-checked{
+  background:#6EE7B7;
+  color:var(--navy);
+}
+
+.btn-card-check.is-checked .check-box-icon{
+  background:#1FB88A;
+  color:#fff;
+}
+
+.cards-progress-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:12px 18px;
+}
+
+.cards-progress-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:#EEF3FF;
+  color:var(--navy);
+  border:2px solid #B9C8F5;
+  font-family:'Fredoka',sans-serif;
+  font-weight:800;
+  font-size:14.5px;
+}
+
+.cards-progress-pill.is-all-checked{
+  background:#DCFCE7;
+  color:#0A7E5A;
+  border-color:#6EE7B7;
+}
+
+.cards-progress-hint{
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  font-size:14.5px;
+  color:#52558A;
+}
+
+.btn-selesai-belajar.is-locked-next,
+.btn-nav.is-locked-next{
+  background:#E2E8F0;
+  color:#64748B;
+  border-color:#94A3B8;
+  box-shadow:0 3px 0 #94A3B8;
+  cursor:not-allowed;
+}
+
+.btn-selesai-belajar.is-locked-next:hover,
+.btn-nav.is-locked-next:hover{
+  transform:none;
+  box-shadow:0 3px 0 #94A3B8;
+  color:#64748B;
+}
+
 .fakta-row{
   display:flex;
   align-items:flex-start;

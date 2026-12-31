@@ -486,6 +486,7 @@
                 resetBtn.addEventListener('click', () => {
                     localStorage.removeItem(STORAGE_KEY);
                     localStorage.removeItem(JUST_COMPLETED_KEY);
+                    localStorage.removeItem('iot_kids_materi_cards_v1');
                     renderLevels();
                     showToast('Progres perjalanan direset! Mulai lagi dari Level 1.', '🔄');
                 });
